@@ -46,8 +46,8 @@ function drawProj(simT){
   var vI=Math.sqrt(2*g*h),vR=Math.sqrt(10/7*g*h);
   var models=[
     {n:'Perfect energy conservation',c:css('--c1'),p:traj(vI,h0,false,mg)},
-    {n:'+ rotational energy',c:css('--c2'),p:traj(vR,h0,false,mg)},
-    {n:'+ quadratic air drag',c:css('--c3'),p:traj(vR,h0,true,mg)}
+    {n:'Lagrangian ramp model (no air drag)',c:css('--c2'),p:traj(vR,h0,false,mg)},
+    {n:'Lagrangian model + quadratic air drag',c:css('--c3'),p:traj(vR,h0,true,mg)}
   ];
   var W=pc.width,H=pc.height,s=SC;
   var X=function(x){return PAD+(X0+x)*s},Y=function(y){return H-PAD-y*s};
