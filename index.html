@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oz Kirwan | Maths & Physics, Durham</title>
+<meta name="description" content="Oz Kirwan: Maths and physics student at Durham. Models, data and code.">
+<meta property="og:title" content="Oz Kirwan">
+<meta property="og:description" content="Maths and physics student at Durham. I build models, test them against data, and say where they break.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">OK</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="pill" href="cv.pdf">CV</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="label">Durham University &middot; MSci Natural Sciences (Maths &amp; Physics)</p>
+  <h1>Oz Kirwan</h1>
+  <p class="lead">I build models, test them against data, and say where they break.</p>
+  <div class="btns">
+    <a class="btn primary" href="#work">See my work</a>
+    <a class="btn" href="cv.pdf">View CV</a>
+    <a class="btn" href="https://github.com/Ozzzzz06">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/oscar-kirwan">LinkedIn</a>
+  </div>
+</section>
+
+<section id="work">
+  <h2><span class="label">01</span> Selected work</h2>
+
+  <article class="case reveal" id="projectile">
+    <p class="label">Physics lab project &middot; June 2026 &middot; team of five &middot; first class (73%)</p>
+    <h3>When the model meets the experiment</h3>
+    <p>We modelled a ball rolling down a ramp and off a bench, then refined the model through six iterations, each adding one physical effect and testing it against experiment. The mean gap between model and data fell from about 208 to about 25 standard errors, roughly 8&times;. The final model still did not agree within 3 standard errors, and the report says so plainly.</p>
+    <p><strong>My contribution:</strong> the Lagrangian model of the ball on the ramp, Python numerical integration of the air-resistance ODEs, all graphs, residual analysis and uncertainty quantification.</p>
+    <p>The Lagrangian model only slightly beat the simpler Impulse model (25.1 vs 26.0 standard errors). Its advantage is that it is physically justified rather than a bound.</p>
+
+    <div class="demo">
+      <p class="label">Interactive: idealised models only</p>
+      <div class="controls">
+        <label>Release height on ramp, h: <output id="hOut"></output>
+          <input type="range" id="h" min="0.05" max="0.40" step="0.01" value="0.24"></label>
+        <label>Ramp height above floor, h<sub>0</sub>: <output id="h0Out"></output>
+          <input type="range" id="h0" min="0.30" max="1.20" step="0.01" value="0.95"></label>
+      </div>
+      <canvas id="projCanvas" width="900" height="380" aria-label="Projectile trajectories"></canvas>
+      <ul class="legend" id="projLegend"></ul>
+      <p class="fine">Illustrative. Shows perfect energy conservation, then adding rotational energy, then adding quadratic air drag (metal sphere, assumed &rho;=1.2 kg/m&sup3;, C<sub>D</sub>=0.47). It does not include the ramp-bend energy loss or the Lagrangian ramp model from the report, so it will not reproduce the measured data.</p>
+    </div>
+
+    <details>
+      <summary>Why does the report say &ldquo;Level 1 Discovery Labs&rdquo;?</summary>
+      <p>The project is done at the end of the Level 1 labs course, in a Level 2 laboratory. It counts towards Laboratory Skills and Electronics, which I take as a Level 3 module (PHYS3681). The Level 2 and Level 3 versions of the module are identical and the cohorts are mixed.</p>
+    </details>
+  </article>
+
+  <article class="case reveal" id="stockroll">
+    <p class="label">DurHack 2026 &middot; team of three</p>
+    <h3>Stock and Roll</h3>
+    <p>A hackathon project that turns stock data into music. Each stock becomes an instrument you can drag onto a track, and its price behaviour shapes how it plays.</p>
+    <p><strong>My contribution:</strong> the mapping from market data to music and the design decisions behind it. Metrics such as EMA gradient, volatility, drawdown and trend drive velocity, rhythm, chord tension and pitch. Different instruments use different temporal resolutions, and I set the track levels. I also came up with the drag-and-drop stock-to-instrument interaction and built the final instrument rendering.</p>
+    <p>We entered the SGX FX, Marshall Wace (&ldquo;New Worlds&rdquo;) and MLH Best Use of ElevenLabs challenges.</p>
+    <p class="fine">Data note: the S&amp;P 500 minute candles are real. For the other assets, the missing minute candles were AI-generated from lower-resolution (hourly) candles.</p>
+    <p><a class="textlink" href="https://github.com/watermoon7/durhack2026">Code on GitHub &rarr;</a></p>
+  </article>
+
+  <article class="case reveal" id="wmg">
+    <p class="label">WMG, University of Warwick &middot; June&ndash;October 2026</p>
+    <h3>From spectra to reproducible analysis</h3>
+    <p>As a Data Analyst &amp; Research Assistant, I built Python pipelines (NumPy, pandas, SciPy, Matplotlib) to clean, validate and fit 1,000+ FTIR, NIR and Raman spectra, in a collaboration with Chestnut Biopolymers and Northumbria University.</p>
+    <p>The centrepiece is a configurable pseudo-Voigt fitting tool, chosen after comparing alternative peak profiles in the literature. It cut analysis from about 20&ndash;30 minutes per spectrum to about 1 minute. The per-spectrum fits were reviewed by experts at Northumbria University, creating validated training data for a neural network that will configure these settings automatically. I built the inputs, and developing the network is planned.</p>
+
+    <div class="demo">
+      <p class="label">Synthetic data &middot; not from the project</p>
+      <canvas id="specCanvas" width="900" height="360" aria-label="Synthetic spectrum with fitted peaks"></canvas>
+      <div class="controls">
+        <button class="btn small" id="toggleComp" type="button">Hide components</button>
+        <button class="btn small" id="reNoise" type="button">New noise</button>
+      </div>
+      <p class="fine">A made-up spectrum built from four pseudo-Voigt peaks plus noise, to show the idea: the fitted sum, individual peaks and residual. Real spectra and materials from the project are confidential and are not shown.</p>
+    </div>
+  </article>
+
+  <h3 class="sub reveal">Smaller projects</h3>
+  <div class="grid">
+    <article class="card reveal">
+      <p class="label">DurHack 2025 &middot; team of four</p>
+      <h4>Meet in the Middle</h4>
+      <p>Qube Research &amp; Technologies challenge: find where a group should meet using a 100+ GB flight dataset. I wrote the route-finding and scoring logic, a weight-selection GUI and a journey-timeline visualisation. Journeys were scored by a weighted sum of total CO<sub>2</sub>, mean travel time and travel-time standard deviation. We did not finish the pipeline, because data cleaning removed required fields.</p>
+    </article>
+    <article class="card reveal">
+      <p class="label">Python &middot; Aug&ndash;Sep 2025</p>
+      <h4>Quantitative Stock Profiler</h4>
+      <p>An analysis and signal tool: annualised volatility, Sharpe ratio and maximum drawdown over 5,000+ days of Apple price data, plus 20/50-day moving-average crossover signals with volatility-based stop-loss and take-profit levels. A learning project, not a claim of a profitable strategy.</p>
+    </article>
+  </div>
+</section>
+
+<section id="about">
+  <h2><span class="label">02</span> About</h2>
+  <div class="two">
+    <div class="reveal">
+      <p>I'm a maths and physics student at Durham. I'm drawn to problems where a clean model meets messy data, and I like the part where you work out why they disagree.</p>
+      <p>I'm a member of the DUFS Quant Fund, and I'm interested in quantitative research, energy markets and scientific computing.</p>
+    </div>
+    <div class="reveal">
+      <h3 class="mini">Education</h3>
+      <p><strong>Durham University</strong><br>MSci Natural Sciences (Maths &amp; Physics), Oct 2024 to Jun 2028 (expected)</p>
+      <p class="fine">Completed: Methods of Mathematical Physics II, Mathematical Methods II, Algebra II, Linear Algebra I.</p>
+      <p class="fine">2026&ndash;27: Quantum Mechanics III, Fluid Mechanics III, Mathematical Biology III, Number Theory III, Codes and Knots III, Laboratory Skills and Electronics 3.</p>
+      <p><strong>Kenilworth School and Sixth Form</strong><br>A-levels: Maths A*, Further Maths A, Physics A, Chemistry A</p>
+    </div>
+  </div>
+
+  <h3 class="sub reveal">Awards</h3>
+  <ul class="chips reveal">
+    <li>UKMT Senior Maths Challenge Gold (2022, 2023)</li>
+    <li>UK Physics Olympiad Gold (2023)</li>
+    <li>UK Chemistry Olympiad Gold (2024)</li>
+    <li>BMO1 Merit (2023)</li>
+    <li>Andrew Jobbings Senior Kangaroo Merit (2022)</li>
+  </ul>
+
+  <h3 class="sub reveal">Beyond the desk</h3>
+  <div class="grid">
+    <article class="card reveal"><h4>Rugby</h4><p>Kenilworth RU Colts captain. Now playing for Durham University RU and RL.</p></article>
+    <article class="card reveal"><h4>Fight Night</h4><p>Fought in Durham University Fight Night after 8 weeks of training and won by knockout. The event raised &pound;19,924 for The OddBalls Foundation.</p></article>
+    <article class="card reveal"><h4>Movember</h4><p>My rugby team raised &pound;11,059 in 2026.</p></article>
+    <article class="card reveal"><h4>Charity Fashion Show</h4><p>Modelled in the Grey College Charity Fashion Show 2025, which raised &pound;9,177 for YoungMinds UK. The 2027 show is in rehearsal.</p></article>
+  </div>
+</section>
+
+<section id="contact">
+  <h2><span class="label">03</span> Contact</h2>
+  <p class="lead small">Happy to chat about quant research, modelling or anything physics.</p>
+  <div class="btns">
+    <a class="btn primary" href="mailto:oscar.p.kirwan@durham.ac.uk">oscar.p.kirwan@durham.ac.uk</a>
+    <a class="btn" href="https://www.linkedin.com/in/oscar-kirwan">LinkedIn</a>
+    <a class="btn" href="https://github.com/Ozzzzz06">GitHub</a>
+    <a class="btn" href="cv.pdf">Download CV</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Oscar &ldquo;Oz&rdquo; Kirwan &middot; Durham University &middot; Last updated December 2026</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
