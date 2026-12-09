@@ -8,3 +8,6 @@
 .sr-stage svg{display:block;width:100%;height:auto;border-radius:12px;touch-action:manipulation}
 .sr-pc{transform-box:fill-box;transform-origin:center}
 .sr-status{margin:8px 0;min-height:1.4em;font:13px ui-monospace,Menlo,monospace;color:var(--mut)}
+#tag-voice{transform:translate(65px,580px)}
+#tag-voice rect{width:310px;height:34px;rx:17px}
+#tt-voice{transform:translate(65px,3px)}
