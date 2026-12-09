@@ -1,0 +1,48 @@
+:root{--bg:#f6f2ea;--fg:#1d2327;--mut:#5d676d;--acc:#0f766e;--card:#fffdf8;--line:#ddd5c6;--c1:#9aa4a8;--c2:#b45309;--c3:#0f766e;--c4:#6d28d9}
+@media (prefers-color-scheme:dark){:root{--bg:#12171a;--fg:#e8e6e0;--mut:#9aa5ab;--acc:#2dd4bf;--card:#1a2125;--line:#2b353a;--c1:#6b777c;--c2:#fbbf24;--c3:#2dd4bf;--c4:#a78bfa}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Iowan Old Style",serif}
+main,footer{max-width:960px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav nav{display:flex;gap:18px;align-items:center}
+.nav a{color:var(--fg);text-decoration:none;font:14px ui-monospace,Menlo,Consolas,monospace}
+.brand{font-weight:700;letter-spacing:.05em}
+.pill{border:1px solid var(--acc);padding:4px 12px;border-radius:99px;color:var(--acc)!important}
+.label{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.hero{padding:12vh 0 8vh}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:1;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:1.8rem;margin:72px 0 24px;border-top:1px solid var(--line);padding-top:24px;display:flex;gap:14px;align-items:baseline}
+h3{font-size:1.5rem;margin:0 0 12px}
+h3.sub{margin:48px 0 16px}
+h3.mini{font:13px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+h4{margin:0 0 8px;font-size:1.15rem}
+.lead{font-size:clamp(1.2rem,3vw,1.6rem);max-width:34ch;color:var(--mut);margin:0 0 28px}
+.lead.small{font-size:1.2rem;max-width:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:14px ui-monospace,Menlo,monospace;padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;background:var(--card);cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.small{padding:6px 12px;font-size:13px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.fine{font-size:.9rem;color:var(--mut)}
+.textlink{color:var(--acc);font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.demo{margin-top:20px;padding:16px;border:1px dashed var(--line);border-radius:12px}
+.demo canvas{width:100%;height:auto;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0;font:13px ui-monospace,Menlo,monospace}
+.controls label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px}
+input[type=range]{accent-color:var(--acc);width:100%}
+.legend{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:14px;font:13px ui-monospace,Menlo,monospace}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--acc);font:14px ui-monospace,Menlo,monospace}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font:14px ui-monospace,Menlo,monospace}
+footer{padding:48px 20px;color:var(--mut);font:13px ui-monospace,Menlo,monospace;border-top:1px solid var(--line);margin-top:72px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:520px){.case{padding:20px}.nav nav{gap:12px}}
