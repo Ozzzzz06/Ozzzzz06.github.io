@@ -102,29 +102,42 @@ rollBtn.addEventListener('click',function(){
 });
 [hS,h0S,mS].forEach(function(el){el.addEventListener('input',function(){stop();drawProj(null)})});
 
-var sc=document.getElementById('specCanvas'),sctx=sc.getContext('2d'),showComp=true,seed=7;
+var sc=document.getElementById('specCanvas'),sctx=sc.getContext('2d'),showComp=true,seed=11;
 function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}
 function gauss(){return Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd())}
 function pv(x,c,w,a,eta){var G=Math.exp(-4*Math.log(2)*Math.pow((x-c)/w,2)),L=1/(1+4*Math.pow((x-c)/w,2));return a*(eta*L+(1-eta)*G)}
-var peaks=[[1050,70,0.55,0.6],[1240,55,1.0,0.5],[1460,80,0.8,0.7],[1650,60,0.6,0.4]];
-var xs=[],data=[];
-function gen(){xs=[];data=[];for(var x=900;x<=1800;x+=3){xs.push(x);var y=0;peaks.forEach(function(p){y+=pv(x,p[0],p[1],p[2],p[3])});data.push(y+0.03*gauss())}}
+var peaks=[],xs=[],data=[],fitv=[],ymax=1.6;
+function mkPeaks(){
+  var nb=2+Math.floor(rnd()*2),i,j,centers=[];
+  peaks=[];
+  for(i=0;i<nb;i++){var c=1000+(i+0.3+0.5*rnd())*(700/nb);centers.push(c);peaks.push([c,90+70*rnd(),0.8+0.5*rnd(),0.3+0.5*rnd()])}
+  centers.forEach(function(c){
+    var ns=1+Math.floor(rnd()*3);
+    for(j=0;j<ns;j++)peaks.push([c+(rnd()-0.5)*160,16+24*rnd(),0.15+0.4*rnd(),0.2+0.6*rnd()]);
+  });
+  if(rnd()<0.6)peaks.push([1650+rnd()*100,20+20*rnd(),0.2+0.3*rnd(),0.4]);
+}
 function fit(x){var y=0;peaks.forEach(function(p){y+=pv(x,p[0],p[1],p[2],p[3])});return y}
+function gen(){
+  mkPeaks();xs=[];data=[];fitv=[];
+  for(var x=900;x<=1800;x+=3){xs.push(x);var f=fit(x);fitv.push(f);data.push(f+0.03*gauss())}
+  ymax=Math.max.apply(null,fitv)*1.15;
+}
 function drawSpec(){
   var W=sc.width,H=sc.height,pad=36,mainH=H*0.68,resTop=mainH+20,resH=H-resTop-pad;
   sctx.clearRect(0,0,W,H);
-  var X=function(x){return pad+(x-900)/900*(W-2*pad)},Y=function(y){return mainH-pad/2-y/1.6*(mainH-pad)};
+  var X=function(x){return pad+(x-900)/900*(W-2*pad)},Y=function(y){return mainH-pad/2-y/ymax*(mainH-pad)};
   sctx.strokeStyle=css('--line');sctx.lineWidth=1;sctx.beginPath();sctx.moveTo(pad,Y(0));sctx.lineTo(W-pad,Y(0));sctx.stroke();
   var cols=[css('--c2'),css('--c3'),css('--c4'),css('--c1')];
-  if(showComp){peaks.forEach(function(p,i){sctx.fillStyle=cols[i]+'44';sctx.beginPath();sctx.moveTo(X(900),Y(0));xs.forEach(function(x){sctx.lineTo(X(x),Y(pv(x,p[0],p[1],p[2],p[3])))});sctx.lineTo(X(1800),Y(0));sctx.closePath();sctx.fill()})}
+  if(showComp){peaks.forEach(function(p,i){sctx.fillStyle=cols[i%4]+'44';sctx.beginPath();sctx.moveTo(X(900),Y(0));xs.forEach(function(x){sctx.lineTo(X(x),Y(pv(x,p[0],p[1],p[2],p[3])))});sctx.lineTo(X(1800),Y(0));sctx.closePath();sctx.fill()})}
   sctx.strokeStyle=css('--mut');sctx.lineWidth=1;sctx.beginPath();data.forEach(function(y,i){var a=X(xs[i]),b=Y(y);if(i)sctx.lineTo(a,b);else sctx.moveTo(a,b)});sctx.stroke();
-  sctx.strokeStyle=css('--acc');sctx.lineWidth=2.2;sctx.beginPath();xs.forEach(function(x,i){var a=X(x),b=Y(fit(x));if(i)sctx.lineTo(a,b);else sctx.moveTo(a,b)});sctx.stroke();
+  sctx.strokeStyle=css('--acc');sctx.lineWidth=2.2;sctx.beginPath();xs.forEach(function(x,i){var a=X(x),b=Y(fitv[i]);if(i)sctx.lineTo(a,b);else sctx.moveTo(a,b)});sctx.stroke();
   var rm=resTop+resH/2;sctx.strokeStyle=css('--line');sctx.lineWidth=1;sctx.beginPath();sctx.moveTo(pad,rm);sctx.lineTo(W-pad,rm);sctx.stroke();
-  sctx.strokeStyle=css('--c2');sctx.beginPath();xs.forEach(function(x,i){var res=data[i]-fit(x),a=X(x),b=rm-res*resH*3;if(i)sctx.lineTo(a,b);else sctx.moveTo(a,b)});sctx.stroke();
+  sctx.strokeStyle=css('--c2');sctx.beginPath();xs.forEach(function(x,i){var res=data[i]-fitv[i],a=X(x),b=rm-res*resH*3;if(i)sctx.lineTo(a,b);else sctx.moveTo(a,b)});sctx.stroke();
   sctx.fillStyle=css('--mut');sctx.font='12px monospace';sctx.fillText('SYNTHETIC: data (grey), fit (teal), residual below',pad,16);sctx.fillText('wavenumber (arbitrary axis)',W-pad-170,H-10);
 }
 document.getElementById('toggleComp').addEventListener('click',function(){showComp=!showComp;this.textContent=showComp?'Hide components':'Show components';drawSpec()});
-document.getElementById('reNoise').addEventListener('click',function(){seed=Math.floor(Math.random()*1e6)+1;gen();drawSpec()});
+document.getElementById('reNoise').addEventListener('click',function(){seed=Math.floor(Math.random()*1e9)+1;gen();drawSpec()});
 gen();drawProj(null);drawSpec();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){drawProj(null);drawSpec()});
 })();
