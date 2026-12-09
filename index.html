@@ -7,8 +7,8 @@
 <meta name="description" content="Oz Kirwan: Maths and physics student at Durham. Models, data and code.">
 <meta property="og:title" content="Oz Kirwan">
 <meta property="og:description" content="Maths and physics student at Durham. I build models, test them against data, and say where they break.">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="stockroll.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="stockroll.css?v=6">
 </head>
 <body>
 <header class="nav">
@@ -75,16 +75,17 @@
     <p class="fine">Data note: the S&amp;P 500 minute candles are real. For the other assets, the missing minute candles were AI-generated from lower-resolution (hourly) candles.</p>
 
     <div class="demo" id="srApp">
-      <p class="label">Interactive &middot; simplified in-browser version</p>
-      <p class="fine">Drag a stock onto an instrument (or tap a stock, then tap an instrument), then press Play. Drop a different stock on an instrument at any time to swap it while the band plays.</p>
+      <p class="label">Interactive &middot; the project's own stage, data and sounds</p>
+      <p class="fine">Drag a stock onto an instrument (or tap a stock, then tap an instrument), then press the yellow play button. Click the microphone to add the sung track, and the &times; on a label to remove a stock. Everything loads from the project's public repository the first time you use it, so give it a few seconds.</p>
       <div class="sr-tray" id="srTray"></div>
-      <div class="sr-lanes" id="srLanes"></div>
+      <div class="sr-stage" id="srStage"></div>
+      <p class="sr-status" id="srStatus"></p>
       <div class="controls">
         <button class="btn small" id="srPlay" type="button">Play</button>
-        <button class="btn small" id="srMix" type="button">Try a demo mix</button>
+        <button class="btn small" id="srMix" type="button">Try a COVID crash band</button>
         <button class="btn small" id="srClear" type="button">Clear</button>
       </div>
-      <p class="fine">Real daily prices for January to March 2020, taken from the project's public data, are stretched across 64 beats: 16 bars at 120 bpm, 32 seconds, looped. Each instrument takes its chords from its own stock, so stocks that move together agree and diverging ones clash. The letters above each lane are the chord for that bar, and the line is the stock's price level. This is a simplified version of the mapping, synthesised in your browser, so it does not use the app's own sounds.</p>
+      <p class="fine">The stage artwork, the daily price data for the 2020 COVID crash and rebound (15 January to 15 April), the instrument samples and the sung track &ldquo;Market Rollercoaster&rdquo; (generated with ElevenLabs) all come from the project's public repository, watermoon7/durhack2026. Soundfont samples are the Musyng Kite soundfont via gleitz/midi-js-soundfonts (CC BY-SA 3.0); the drum samples are the LinnDrum LM-2 via smpldsnds/drum-machines (public domain). The notes are generated in your browser by a JavaScript port of the project's Python music algorithm, so small details may differ from the original app.</p>
     </div>
 
     <p><a class="textlink" href="https://github.com/watermoon7/durhack2026">Code on GitHub &rarr;</a></p>
@@ -171,7 +172,7 @@
 <footer>
   <p>Oscar &ldquo;Oz&rdquo; Kirwan &middot; Durham University &middot; Last updated December 2026</p>
 </footer>
-<script src="script.js?v=5"></script>
-<script src="stockroll.js?v=5"></script>
+<script src="script.js?v=6"></script>
+<script src="stockroll.js?v=6"></script>
 </body>
 </html>
