@@ -7,7 +7,8 @@
 <meta name="description" content="Oz Kirwan: Maths and physics student at Durham. Models, data and code.">
 <meta property="og:title" content="Oz Kirwan">
 <meta property="og:description" content="Maths and physics student at Durham. I build models, test them against data, and say where they break.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="stockroll.css?v=5">
 </head>
 <body>
 <header class="nav">
@@ -72,6 +73,20 @@
     <p><strong>My contribution:</strong> the mapping from market data to music and the design decisions behind it. Metrics such as EMA gradient, volatility, drawdown and trend drive velocity, rhythm, chord tension and pitch. Different instruments use different temporal resolutions, and I set the track levels. I also came up with the drag-and-drop stock-to-instrument interaction and built the final instrument rendering.</p>
     <p>We entered the SGX FX, Marshall Wace (&ldquo;New Worlds&rdquo;) and MLH Best Use of ElevenLabs challenges.</p>
     <p class="fine">Data note: the S&amp;P 500 minute candles are real. For the other assets, the missing minute candles were AI-generated from lower-resolution (hourly) candles.</p>
+
+    <div class="demo" id="srApp">
+      <p class="label">Interactive &middot; simplified in-browser version</p>
+      <p class="fine">Drag a stock onto an instrument (or tap a stock, then tap an instrument), then press Play. Drop a different stock on an instrument at any time to swap it while the band plays.</p>
+      <div class="sr-tray" id="srTray"></div>
+      <div class="sr-lanes" id="srLanes"></div>
+      <div class="controls">
+        <button class="btn small" id="srPlay" type="button">Play</button>
+        <button class="btn small" id="srMix" type="button">Try a demo mix</button>
+        <button class="btn small" id="srClear" type="button">Clear</button>
+      </div>
+      <p class="fine">Real daily prices for January to March 2020, taken from the project's public data, are stretched across 64 beats: 16 bars at 120 bpm, 32 seconds, looped. Each instrument takes its chords from its own stock, so stocks that move together agree and diverging ones clash. The letters above each lane are the chord for that bar, and the line is the stock's price level. This is a simplified version of the mapping, synthesised in your browser, so it does not use the app's own sounds.</p>
+    </div>
+
     <p><a class="textlink" href="https://github.com/watermoon7/durhack2026">Code on GitHub &rarr;</a></p>
   </article>
 
@@ -156,6 +171,7 @@
 <footer>
   <p>Oscar &ldquo;Oz&rdquo; Kirwan &middot; Durham University &middot; Last updated December 2026</p>
 </footer>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
+<script src="stockroll.js?v=5"></script>
 </body>
 </html>
