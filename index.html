@@ -50,10 +50,12 @@
           <input type="range" id="h" min="0.05" max="0.40" step="0.01" value="0.24"></label>
         <label>Ramp height above floor, h<sub>0</sub>: <output id="h0Out"></output>
           <input type="range" id="h0" min="0.30" max="1.20" step="0.01" value="0.95"></label>
+        <label>Ball mass, m: <output id="mOut"></output>
+          <input type="range" id="m" min="5" max="60" step="1" value="33"></label>
       </div>
       <canvas id="projCanvas" width="900" height="380" aria-label="Projectile trajectories"></canvas>
       <ul class="legend" id="projLegend"></ul>
-      <p class="fine">Illustrative. Shows perfect energy conservation, then adding rotational energy, then adding quadratic air drag (metal sphere, assumed &rho;=1.2 kg/m&sup3;, C<sub>D</sub>=0.47). It does not include the ramp-bend energy loss or the Lagrangian ramp model from the report, so it will not reproduce the measured data.</p>
+      <p class="fine">Illustrative. Shows perfect energy conservation, then adding rotational energy, then adding quadratic air drag (sphere of radius 10 mm, assumed &rho;=1.2 kg/m&sup3;, C<sub>D</sub>=0.47). The axes are fixed to the full slider range, so the paths move as you drag, and the shaded strip on the floor spans every landing point the sliders can produce. Mass only enters through air drag, so it barely moves the path, which matches the report's finding that mass was materially insignificant. The demo does not include the ramp-bend energy loss or the Lagrangian ramp model, so it will not reproduce the measured data.</p>
     </div>
 
     <details>
