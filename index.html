@@ -7,7 +7,7 @@
 <meta name="description" content="Oz Kirwan: Maths and physics student at Durham. Models, data and code.">
 <meta property="og:title" content="Oz Kirwan">
 <meta property="og:description" content="Maths and physics student at Durham. I build models, test them against data, and say where they break.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="nav">
@@ -46,16 +46,16 @@
     <div class="demo">
       <p class="label">Interactive: idealised models only</p>
       <div class="controls">
-        <label>Release height on ramp, h: <output id="hOut"></output>
+        <label><span>Release height on ramp, h: <output id="hOut"></output></span>
           <input type="range" id="h" min="0.05" max="0.40" step="0.01" value="0.24"></label>
-        <label>Ramp height above floor, h<sub>0</sub>: <output id="h0Out"></output>
+        <label><span>Ramp height above floor, h<sub>0</sub>: <output id="h0Out"></output></span>
           <input type="range" id="h0" min="0.30" max="1.20" step="0.01" value="0.95"></label>
-        <label>Ball mass, m: <output id="mOut"></output>
+        <label><span>Ball mass, m: <output id="mOut"></output></span>
           <input type="range" id="m" min="5" max="60" step="1" value="33"></label>
       </div>
-      <canvas id="projCanvas" width="900" height="380" aria-label="Projectile trajectories"></canvas>
+      <canvas id="projCanvas" width="900" height="560" aria-label="Ramp and projectile trajectories"></canvas>
       <ul class="legend" id="projLegend"></ul>
-      <p class="fine">Illustrative. Shows perfect energy conservation, then adding rotational energy, then adding quadratic air drag (sphere of radius 10 mm, assumed &rho;=1.2 kg/m&sup3;, C<sub>D</sub>=0.47). The axes are fixed to the full slider range, so the paths move as you drag, and the shaded strip on the floor spans every landing point the sliders can produce. Mass only enters through air drag, so it barely moves the path, which matches the report's finding that mass was materially insignificant. The demo does not include the ramp-bend energy loss or the Lagrangian ramp model, so it will not reproduce the measured data.</p>
+      <p class="fine">Illustrative. The drawing is to scale: the ramp rises with h<sub>0</sub>, the ball sits on the 45&deg; incline at release height h, and the three paths are perfect energy conservation, then adding rotational energy, then adding quadratic air drag (sphere of radius 10 mm, assumed &rho;=1.2 kg/m&sup3;, C<sub>D</sub>=0.47). The scale is fixed to the full slider range, and the shaded strip on the floor spans every landing point the sliders can produce, so it stays put while the paths and dots move within it. Mass only enters through air drag, so it barely moves the path, which matches the report's finding that mass was materially insignificant. The demo does not include the ramp-bend energy loss or the Lagrangian ramp model, so it will not reproduce the measured data.</p>
     </div>
 
     <details>
@@ -155,6 +155,6 @@
 <footer>
   <p>Oscar &ldquo;Oz&rdquo; Kirwan &middot; Durham University &middot; Last updated December 2026</p>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

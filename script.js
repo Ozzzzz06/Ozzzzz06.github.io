@@ -4,7 +4,7 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 
 var g=9.80665,rho=1.2,Cd=0.47,r=0.009986,A=Math.PI*r*r;
-var HMIN=0.05,HMAX=0.40,H0MIN=0.30,H0MAX=1.20,MMIN=5,MMAX=60;
+var HMIN=0.05,HMAX=0.40,H0MIN=0.30,H0MAX=1.20,MMIN=5,MMAX=60,LF=0.2;
 var pc=document.getElementById('projCanvas'),pctx=pc.getContext('2d');
 var hS=document.getElementById('h'),h0S=document.getElementById('h0'),mS=document.getElementById('m');
 function kOf(mg){return rho*Cd*A/(2*mg/1000)}
@@ -34,24 +34,35 @@ function drawProj(){
     {n:'+ rotational energy',c:css('--c2'),p:traj(vR,h0,false,mg)},
     {n:'+ quadratic air drag',c:css('--c3'),p:traj(vR,h0,true,mg)}
   ];
-  var W=pc.width,H=pc.height,pad=40,maxX=HI*1.08,maxY=H0MAX*1.08;
-  var sx=(W-2*pad)/maxX,sy=(H-2*pad)/maxY;
+  var W=pc.width,H=pc.height,pad=40,X0=LF+HMAX+0.05,top=H0MAX+HMAX+0.05;
+  var s=Math.min((W-2*pad)/(X0+HI*1.06),(H-2*pad)/top);
+  var X=function(x){return pad+(X0+x)*s},Y=function(y){return H-pad-y*s};
   pctx.clearRect(0,0,W,H);
   pctx.fillStyle=css('--acc')+'22';
-  pctx.fillRect(pad+LO*sx,H-pad-10,(HI-LO)*sx,10);
-  pctx.strokeStyle=css('--line');pctx.lineWidth=1;pctx.fillStyle=css('--mut');pctx.font='12px monospace';
-  pctx.beginPath();pctx.moveTo(pad,H-pad);pctx.lineTo(W-pad/2,H-pad);pctx.stroke();
-  pctx.fillText('ramp end',pad,H-pad+16);
-  pctx.fillText('landing range over all slider settings: '+LO.toFixed(2)+' to '+HI.toFixed(2)+' m',pad+LO*sx,H-pad+30);
-  pctx.fillText('distance (m)',W-pad-70,H-pad+16);
-  pctx.fillStyle=css('--fg');pctx.fillRect(pad-6,H-pad-h0*sy-2,6,h0*sy+2);
+  pctx.fillRect(X(LO),H-pad-10,(HI-LO)*s,10);
+  pctx.strokeStyle=css('--line');pctx.lineWidth=1;pctx.beginPath();pctx.moveTo(pad,H-pad);pctx.lineTo(W-pad/2,H-pad);pctx.stroke();
+  pctx.fillStyle=css('--mut');pctx.font='12px monospace';
+  pctx.fillText('landing range over all slider settings: '+LO.toFixed(2)+' to '+HI.toFixed(2)+' m',X(LO),H-pad+18);
+  pctx.fillText('distance from ramp end (m)',W-pad-190,H-pad+34);
+  pctx.fillStyle=css('--line');pctx.fillRect(X(-LF),Y(h0),LF*s,h0*s);
+  pctx.strokeStyle=css('--fg');pctx.lineWidth=6;pctx.lineCap='round';pctx.lineJoin='round';
+  pctx.beginPath();pctx.moveTo(X(0),Y(h0));pctx.lineTo(X(-LF),Y(h0));pctx.lineTo(X(-LF-HMAX-0.03),Y(h0+HMAX+0.03));pctx.stroke();
+  pctx.setLineDash([5,4]);pctx.lineWidth=1.2;pctx.strokeStyle=css('--mut');
+  pctx.beginPath();pctx.moveTo(X(-LF-h),Y(h0));pctx.lineTo(X(-LF-h),Y(h0+h));pctx.stroke();
+  pctx.beginPath();pctx.moveTo(X(0)+12,H-pad);pctx.lineTo(X(0)+12,Y(h0));pctx.stroke();
+  pctx.setLineDash([]);
+  pctx.fillStyle=css('--mut');
+  pctx.fillText('h = '+h.toFixed(2)+' m',X(-LF-h)-62,Y(h0+h/2));
+  pctx.fillText('h0 = '+h0.toFixed(2)+' m',X(0)+18,Y(h0/2));
+  var br=7;
+  pctx.fillStyle=css('--acc');pctx.beginPath();pctx.arc(X(-LF-h)+br*0.707,Y(h0+h)-br*0.707,br,0,7);pctx.fill();
   var ul=document.getElementById('projLegend');ul.innerHTML='';
   models.forEach(function(md){
     pctx.strokeStyle=md.c;pctx.lineWidth=2.5;pctx.beginPath();
-    md.p.forEach(function(q,i){var X=pad+q[0]*sx,Y=H-pad-q[1]*sy;if(i)pctx.lineTo(X,Y);else pctx.moveTo(X,Y)});
+    md.p.forEach(function(q,i){var a=X(q[0]),b=Y(q[1]);if(i)pctx.lineTo(a,b);else pctx.moveTo(a,b)});
     pctx.stroke();
     var d=land(md.p);
-    pctx.fillStyle=md.c;pctx.beginPath();pctx.arc(pad+d*sx,H-pad,5,0,7);pctx.fill();
+    pctx.fillStyle=md.c;pctx.beginPath();pctx.arc(X(d),H-pad,5,0,7);pctx.fill();
     var li=document.createElement('li');li.innerHTML='<i style="background:'+md.c+'"></i>'+md.n+': '+d.toFixed(3)+' m';ul.appendChild(li);
   });
 }
